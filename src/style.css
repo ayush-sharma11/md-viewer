@@ -1,0 +1,85 @@
+@import 'github-markdown-css/github-markdown.css';
+@import 'katex/dist/katex.min.css';
+
+:root {
+  color-scheme: dark;
+  --bg: #000; --ink: #ededed; --muted: #a1a1a1; --line: #333; --soft: #111; --accent: #fff;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fff; --ink: #171717; --muted: #666; --line: #eaeaea; --soft: #fafafa; --accent: #000;
+}
+:root[data-theme] .markdown-body {
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--soft);
+  --bgColor-neutral-muted: var(--soft);
+  --fgColor-default: var(--ink);
+  --fgColor-muted: var(--muted);
+  --fgColor-accent: var(--ink);
+  --borderColor-default: var(--line);
+  --borderColor-muted: var(--line);
+}
+.markdown-body a { text-decoration: underline; }
+.markdown-body .markdown-alert { border-left-color: var(--ink) !important; }
+.markdown-body .markdown-alert-title { color: var(--ink) !important; }
+.hljs-comment { color: var(--muted); font-style: italic; }
+.hljs-keyword, .hljs-title, .hljs-built_in, .hljs-section { font-weight: 700; }
+.hljs-string { color: var(--muted); }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.page.dragging { outline: 3px dashed var(--accent); outline-offset: -10px; }
+
+.landing {
+  margin: auto;
+  width: min(32rem, calc(100% - 3rem));
+  box-sizing: border-box;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+}
+.landing h1 { margin: 0 0 .5rem; font: 700 1.75rem ui-monospace, monospace; }
+.landing h1 span, .note { color: var(--muted); }
+.note { font-size: .875rem; margin: 1.5rem 0 0; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .6rem 1rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+header strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.button {
+  display: inline-block;
+  flex: none;
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.markdown-body { box-sizing: border-box; width: 100%; max-width: 860px; margin: 0 auto; padding: 24px; }
+.markdown-body div:has(> svg[id^='m']) { background: #fff; padding: 1rem; border-radius: 6px; }
+.theme {
+  padding: .5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.actions { display: flex; gap: .5rem; flex: none; }
+.corner { position: fixed; top: 1rem; right: 1rem; }
